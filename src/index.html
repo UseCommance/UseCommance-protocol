@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" class="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commance</title>
+<meta name="description" content="Commance: AI kept in public view, anchored to Solana. A live Solana market board is included.">
+<meta name="theme-color" content="">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Commance">
+<meta property="og:description" content="AI kept in public view, anchored to Solana.">
+<meta property="og:url" content="https://commance.xyz/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles/tokens.css">
+<link rel="stylesheet" href="./styles/main.css">
+<link rel="stylesheet" href="./styles/depth.css">
+<noscript><style>.intro .hero-tag,.intro .logo,.intro .pillrow{visibility:visible!important;animation:none!important}</style></noscript>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<div class="bar">
+  <div class="bar-in">
+    <button class="ca gb" id="ca" type="button" aria-disabled="true" data-ca data-ca-exempt>
+      <span class="ca-k">CA</span><span class="ca-v">Contract address not stated yet</span><span class="ca-s"></span>
+    </button>
+    <div class="soc" id="soc">
+      <span class="inert" role="img" aria-label="X not stated yet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span>
+      <span class="inert" role="img" aria-label="GitHub not stated yet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></span>
+    </div>
+  </div>
+</div>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+
+<header class="wrap">
+  <div class="rule" aria-hidden="true"><span>████████████████████████████████████████</span><span>▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</span><span>▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒</span><span>░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span></div>
+  <div class="hero" data-vis>
+    <div class="mesh" data-depth="0.4" aria-hidden="true"><i class="blob a"></i><i class="blob b"></i><i class="blob c"></i></div>
+    <div class="hgrid" data-depth="0.8" aria-hidden="true"></div>
+    <canvas class="field" id="field" data-depth="0.6" aria-hidden="true"></canvas>
+    <div class="hglow" data-depth="1.2" aria-hidden="true"></div>
+    <div class="hero-fg" data-depth="0.2">
+      <h1><img class="logo" src="./assets/logo-1200.png" width="1200" height="237" alt="Commance" fetchpriority="high"></h1>
+      <p class="hero-tag">Machine intelligence you can inspect, <em>anchored to Solana</em>.</p>
+      <div class="pillrow">
+        <span class="pill"><span class="dot" id="live-dot"></span><b id="live-label">connecting</b></span>
+        <span class="pill">Solana mainnet</span>
+      </div>
+    </div>
+  </div>
+  <div class="rule back" aria-hidden="true" style="margin-top:14px"><span>████████████████████████████████████████</span><span>▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</span><span>▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒</span><span>░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span></div>
+  <div class="nfo" data-reveal>
+    <div>
+      <div class="hr"><span>--[</span><b>Commance</b><span>]</span><span class="dash" aria-hidden="true">----------------------------------------------------------------------------------------------------------------------------------------------------------------</span></div>
+      <div class="kv">
+        <div><span class="k">network</span><span class="d"></span><span class="v">Solana mainnet</span></div>
+        <div><span class="k">rpc</span><span class="d"></span><span class="v">solana-rpc.publicnode.com</span></div>
+        <div><span class="k">contract</span><span class="d"></span><span class="v" id="nfo-ca">not stated yet</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="hr"><span>--[</span><b>principles</b><span>]</span><span class="dash" aria-hidden="true">----------------------------------------------------------------------------------------------------------------------------------------------------------------</span></div>
+      <div class="words"><span>inspectable,</span><span>permanent,</span><span>serverless,</span><span>comparable,</span><span>open to all,</span><span>owned by no one</span></div>
+    </div>
+    <div class="hr end" aria-hidden="true"><span class="dash">----------------------------------------------------------------------------------------------------------------------------------------------------------------</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="lede" data-reveal>Commance is an AI system with nothing hidden. Weights, source code and design notes are meant to sit on Solana, readable by every visitor. Further down, a live board follows the busiest Solana tokens as you scroll.</p>
+
+  <div class="band l" data-vis data-reveal aria-hidden="true"><div class="bt" data-band="open weights|readable code|no gatekeeper|anchored to Solana|run it yourself"></div></div>
+  <div class="ticker spot" data-reveal aria-label="Live token ticker"><div class="track" id="track"></div></div>
+  <div class="band r" data-vis data-reveal aria-hidden="true"><div class="bt" data-band="written spec|no central host|one address|compare before you act"></div></div>
+
+  <section class="panel status spot" aria-label="Feed status" data-reveal>
+    <div class="hero-count">
+      <div class="count"><span class="big" id="n-done">0</span><span class="of">/ <span id="n-all">10</span></span></div>
+      <div class="count-label">tokens currently on board</div>
+    </div>
+    <div>
+      <p class="phase-title" id="phase-title" role="status">Reaching the feed</p>
+      <p class="phase-text" id="phase-text">Numbers arrive shortly.</p>
+    </div>
+    <div class="meter" role="progressbar" aria-label="Refresh cycle" aria-valuemin="0" aria-valuemax="1"><div class="fill" id="meter-fill"></div></div>
+    <div class="meter-label">one refresh cycle</div>
+  </section>
+
+  <section class="blk" id="features" data-vis aria-labelledby="h-feat">
+    <i class="orb o1" data-par="-0.12" aria-hidden="true"></i><i class="orb o2" data-par="0.16" aria-hidden="true"></i>
+    <p class="eyebrow">Purpose</p>
+    <h2 class="tt sec" id="h-feat">Built to be looked at, not taken on faith</h2>
+    <div class="cards">
+      <article class="card" data-reveal><div class="card-in spot" data-tilt><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="9" width="22" height="14" rx="3"/><path class="h" d="M10 16h12M10 20h7"/><circle class="h" cx="22" cy="13" r="1.4"/></svg><h3>Open weights</h3><p>Parameter files are meant to be readable by anyone, so nobody has to ask for access.</p></div></article>
+      <article class="card" data-reveal><div class="card-in spot" data-tilt><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 10l-6 6 6 6"/><path class="h" d="M20 10l6 6-6 6"/><path d="M17.5 8l-3 16"/></svg><h3>Readable code</h3><p>Training and inference code is meant to ship alongside the weights, in plain view.</p></div></article>
+      <article class="card" data-reveal><div class="card-in spot" data-tilt><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h10l5 5v19H9z"/><path class="h" d="M19 4v5h5M13 15h7M13 19h7M13 23h4"/></svg><h3>Design notes</h3><p>A written spec describes intended behaviour, so any copy can be compared against intent.</p></div></article>
+      <article class="card" data-reveal><div class="card-in spot" data-tilt><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8" r="3"/><circle cx="7" cy="23" r="3"/><circle class="h" cx="25" cy="23" r="3"/><path d="M14 10.5L8.5 20.5M18 10.5l5.5 10M10 23h12"/></svg><h3>No central host</h3><p>Nothing here depends upon a single server staying online or a single company staying friendly.</p></div></article>
+      <article class="card" data-reveal><div class="card-in spot" data-tilt><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="7" width="20" height="6" rx="2"/><rect class="h" x="6" y="15" width="20" height="6" rx="2"/><path d="M10 25h12"/></svg><h3>Ledger anchored</h3><p>Solana stores pointers, so a copy can be matched against what was published.</p></div></article>
+      <article class="card" data-reveal><div class="card-in spot" data-tilt><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="15" rx="2"/><path class="h" d="M12 27h8M16 22v5M12 15l3 3 5-6"/></svg><h3>Runs near you</h3><p>Fetch the parts and run them on your own machine, with no account in between.</p></div></article>
+      <article class="card" data-reveal><div class="card-in spot" data-tilt><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25V8"/><path d="M5 25h22"/><path class="h" d="M9 20l5-6 4 3 7-9"/></svg><h3>Live market board</h3><p>A running view of the busiest Solana tokens, refreshed on its own, with the Commance row pinned first.</p></div></article>
+      <article class="card" data-reveal><div class="card-in spot" data-tilt><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path class="h" d="M20 20l7 7M10.5 14l2.5 2.5 4.5-5"/></svg><h3>Address checker</h3><p>Paste any address and see if it matches the register. Lookalikes get no free pass.</p></div></article>
+    </div>
+  </section>
+
+  <section class="blk" id="how" data-vis aria-labelledby="h-how">
+    <p class="eyebrow">Process</p>
+    <h2 class="tt sec" id="h-how">Four moves, one direction</h2>
+    <div class="steps" id="steps">
+      <svg class="trail" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true"><path class="rail" d="M2 0V100" pathLength="1"/><path class="draw" id="trail" d="M2 0V100" pathLength="1"/></svg>
+      <ol>
+        <li class="step" data-reveal><span class="node" aria-hidden="true">1</span><div><h3>Publish</h3><p>Weights, code plus written design notes are released together, publicly.</p></div></li>
+        <li class="step" data-reveal><span class="node" aria-hidden="true">2</span><div><h3>Anchor</h3><p>Pointers to each part are placed on Solana so copies can be matched against them.</p></div></li>
+        <li class="step" data-reveal><span class="node" aria-hidden="true">3</span><div><h3>Fetch</h3><p>Pull the parts from wherever they are mirrored. No login, no gatekeeper.</p></div></li>
+        <li class="step" data-reveal><span class="node" aria-hidden="true">4</span><div><h3>Run</h3><p>Run it using your own hardware and compare what you hold with what was published.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="blk" id="stats" aria-labelledby="h-stats">
+    <p class="eyebrow">Live strip</p>
+    <h2 class="tt sec" id="h-stats">The board at a glance</h2>
+    <div class="stats">
+      <div class="stat spot" data-reveal><span class="sl">Combined 24h volume</span><b class="sv" id="st-vol"><span class="sk-b"></span></b></div>
+      <div class="stat spot" data-reveal><span class="sl">Combined liquidity</span><b class="sv" id="st-liq"><span class="sk-b"></span></b></div>
+      <div class="stat spot" data-reveal><span class="sl">Rising / falling</span><b class="sv"><span class="up" id="st-up">0</span> / <span class="dn" id="st-dn">0</span></b></div>
+      <div class="stat spot" data-reveal><span class="sl">Biggest 24h mover</span><b class="sv" id="st-top"><span class="sk-b"></span></b></div>
+    </div>
+  </section>
+
+  <section class="panel spot" aria-labelledby="h-map" data-reveal>
+    <h2 class="tt" id="h-map">Momentum map</h2>
+    <ul class="legend" aria-label="What a tile means">
+      <li><span class="key s-up"></span>rising <b id="c-up">0</b></li>
+      <li><span class="key s-dn"></span>falling <b id="c-dn">0</b></li>
+      <li><span class="key s-flat"></span>flat <b id="c-flat">0</b></li>
+    </ul>
+    <ul class="cells" id="cells"></ul>
+    <div class="detail" id="detail" aria-live="polite">Select any tile to read figures.</div>
+  </section>
+
+  <section class="panel spot" aria-labelledby="h-board" data-reveal>
+    <h2 class="tt" id="h-board">Market board</h2>
+    <div class="board" role="table" aria-label="Market board">
+      <div class="hd" role="row"><span class="n" role="columnheader">#</span><span role="columnheader">Token</span><span class="r" role="columnheader">Price</span><span class="r" role="columnheader">24h</span><span class="r" role="columnheader">Volume</span><span class="r" role="columnheader">Liquidity</span></div>
+      <div id="own" role="rowgroup"></div>
+      <div id="rows" role="rowgroup"></div>
+    </div>
+    <p class="err" id="err" role="status"></p>
+  </section>
+
+  <section class="blk" id="token" aria-labelledby="h-token">
+    <p class="eyebrow">Token and community</p>
+    <h2 class="tt sec" id="h-token">One address counts</h2>
+    <button class="ca gb ca2" id="ca2" type="button" aria-disabled="true" data-ca data-reveal><span class="ca-k">CA</span><span class="ca-v">Contract address not stated yet</span><span class="ca-s"></span></button>
+    <div class="socials" id="soc-cards">
+      <div class="scard" data-reveal><b>X</b><span>Not announced yet</span><p>No account has been named, so its icon stays inert. It turns into a link once an address is stated.</p></div>
+      <div class="scard" data-reveal><b>GitHub</b><span>Not announced yet</span><p>No repository has been named, so its icon stays inert. It turns into a link once an address is stated.</p></div>
+    </div>
+  </section>
+
+  <section class="panel spot" aria-labelledby="h-chk" data-reveal>
+    <h2 class="tt" id="h-chk">Check an address</h2>
+    <form class="chk" id="chk" autocomplete="off">
+      <input id="chk-in" type="text" inputmode="text" spellcheck="false" placeholder="Paste any Solana or 0x address" aria-label="Address to check">
+      <button type="submit" class="btn">Compare</button>
+    </form>
+    <p class="verdict" id="verdict" role="status"></p>
+  </section>
+
+  <section class="blk" id="faq" aria-labelledby="h-faq">
+    <p class="eyebrow">Questions</p>
+    <h2 class="tt sec" id="h-faq">Short answers</h2>
+    <div class="faq">
+      <div class="qa" data-reveal><h3><button type="button" class="q" aria-expanded="false" aria-controls="a0" id="q0"><span>What is Commance?</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></h3><div class="a" id="a0" role="region" aria-labelledby="q0"><div class="ai"><p>An AI project that aims to keep weights, code plus written design notes in public view, anchored to Solana.</p></div></div></div>
+      <div class="qa" data-reveal><h3><button type="button" class="q" aria-expanded="false" aria-controls="a1" id="q1"><span>Is there a token?</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></h3><div class="a" id="a1" role="region" aria-labelledby="q1"><div class="ai"><p>The slot along the top edge stays inert until an address is stated. When one arrives, that address shows up there plus within the token block below, and no other address counts.</p></div></div></div>
+      <div class="qa" data-reveal><h3><button type="button" class="q" aria-expanded="false" aria-controls="a2" id="q2"><span>Where do the market numbers come from?</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></h3><div class="a" id="a2" role="region" aria-labelledby="q2"><div class="ai"><p>DexScreener is queried straight from your device. Commance’s own row also queries pump.fun once an address exists.</p></div></div></div>
+      <div class="qa" data-reveal><h3><button type="button" class="q" aria-expanded="false" aria-controls="a3" id="q3"><span>Are X and GitHub live?</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></h3><div class="a" id="a3" role="region" aria-labelledby="q3"><div class="ai"><p>Not announced yet. Both icons stay inert and carry no link until real addresses are stated.</p></div></div></div>
+      <div class="qa" data-reveal><h3><button type="button" class="q" aria-expanded="false" aria-controls="a4" id="q4"><span>Why compare addresses?</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></h3><div class="a" id="a4" role="region" aria-labelledby="q4"><div class="ai"><p>Lookalike contracts follow every token around. Comparing against the register is a quick way to rule them out.</p></div></div></div>
+      <div class="qa" data-reveal><h3><button type="button" class="q" aria-expanded="false" aria-controls="a5" id="q5"><span>Is this financial advice?</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button></h3><div class="a" id="a5" role="region" aria-labelledby="q5"><div class="ai"><p>No. Information only.</p></div></div></div>
+    </div>
+  </section>
+
+  <section class="cta gb" id="cta" data-vis aria-labelledby="h-cta">
+    <i class="orb o3" data-par="-0.1" aria-hidden="true"></i><i class="orb o4" data-par="0.14" aria-hidden="true"></i>
+    <div class="cta-in">
+      <h2 class="tt sec" id="h-cta">Hold the right address</h2>
+      <p>Once the contract address is stated, it lands within the top slot, and nothing else online outranks it.</p>
+      <div class="cta-row">
+        <button type="button" class="btn big-btn" id="cta-copy" data-magnetic aria-disabled="true">Awaiting contract address</button>
+        <a class="btn ghost" href="#h-board" data-magnetic>Open the board</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Numbers stream from DexScreener directly to your device; Commance's own row also asks pump.fun. Information only, never advice.</p>
+  <div class="hr eof"><span>--[</span><b>end</b><span>]</span><span class="dash" aria-hidden="true">----------------------------------------------------------------------------------------------------------------------------------------------------------------</span></div>
+</footer>
+<div id="hint" role="tooltip" hidden></div>
+<noscript><p class="wrap">The live board needs JavaScript.</p></noscript>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

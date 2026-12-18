@@ -1,0 +1,64 @@
+/*
+ * TOKENS — the only file in src/ allowed to hold colour literals.
+ * Provenance of every literal (sampled from real pixels, never invented):
+ *   --c-bg    #070707  most common pixel of reference/COMMANCE 1 (46,946 px)
+ *   --c-ink   #ffffff  title text pixels in reference/COMMANCE 1
+ *   --c-acc   #fb9600  most common opaque pixel of brand/LOGO COMMANCE PNG...png (IHDR colortype 6, RGBA)
+ *   --c-core  #fd9c04  logo luminance median
+ *   --c-mid   #f88b01  logo luminance p25
+ *   --c-gold  #fcc703  logo luminance p75
+ *   --c-hot   #fbfb65  logo luminance p98 (highlight)
+ *   --c-deep  #a61d02  logo luminance p2 (outline)
+ * Logo alpha: 3,867,343 px are alpha 0 with rgb 0,0,0 → all resizes premultiplied (scripts/make-assets.mjs).
+ * Everything else below is a mix of those eight.
+ *
+ * Reference structure studied (values re-used as structure, not copy):
+ *   container 980 / pad 28 · panel radius 10 pad 20-22 · cell radius 5 · key radius 3 · meter radius 99 · hint radius 8
+ *   section gap 18 · h2 mono 12px .14em caps · body 15/1.6 · beat 2.4s ease-in-out infinite · pop .8s ease-out
+ *   meter fill .6s ease · cell transition .25s · poll 60s pause-on-hidden, refetch on visible
+ */
+:root {
+  --c-bg: #070707;
+  --c-ink: #ffffff;
+  --c-acc: #fb9600;
+  --c-core: #fd9c04;
+  --c-mid: #f88b01;
+  --c-gold: #fcc703;
+  --c-hot: #fbfb65;
+  --c-deep: #a61d02;
+
+  --bg: var(--c-bg);
+  --surf: color-mix(in srgb, var(--c-bg) 94%, var(--c-acc));
+  --raise: color-mix(in srgb, var(--c-bg) 89%, var(--c-acc));
+  --ink: var(--c-ink);
+  --ink2: color-mix(in srgb, var(--c-ink) 68%, var(--c-bg));
+  --ink3: color-mix(in srgb, var(--c-ink) 48%, var(--c-bg));
+  --line: color-mix(in srgb, var(--c-bg) 84%, var(--c-acc));
+  --acc: var(--c-acc);
+  --track: color-mix(in srgb, var(--c-bg) 72%, var(--c-deep));
+  --empty: color-mix(in srgb, var(--c-ink) 40%, var(--c-bg));
+  --up: var(--c-hot);
+  --down: color-mix(in srgb, var(--c-deep) 62%, var(--c-ink));
+  --bad: var(--down);
+  --rule-1: var(--c-acc);
+  --rule-2: color-mix(in srgb, var(--c-acc) 80%, var(--c-bg));
+  --rule-3: color-mix(in srgb, var(--c-acc) 58%, var(--c-bg));
+  --rule-4: color-mix(in srgb, var(--c-acc) 38%, var(--c-bg));
+  --glow: color-mix(in srgb, var(--c-acc) 45%, transparent);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+/* MOTION TOKENS — single source for CSS and JS (src/js/motion.js reads the unitless ones at runtime). */
+:root {
+  --spring-k: 170;
+  --spring-c: 22;
+  --stagger: 70;
+  --dur-fast: .25s;
+  --dur-mid: .6s;
+  --dur-slow: 1.2s;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --pad-x: 28px;
+}
